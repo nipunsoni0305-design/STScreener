@@ -1,0 +1,27 @@
+# ── Core Data ─────────────────────────────
+numpy==2.2.5
+pandas==2.2.3
+
+
+# ── Google Sheets ─────────────────────────
+gspread==6.1.2
+google-auth==2.29.0
+google-auth-oauthlib==1.2.0
+
+
+# ── Web Scraping ──────────────────────────
+requests==2.31.0
+beautifulsoup4==4.12.3
+lxml==5.2.1
+
+
+# ── Finance Data ──────────────────────────
+yfinance==0.2.54
+
+
+# ── Web Framework (for Render) ────────────
+flask==3.0.3
+gunicorn==22.0.0
+nsepython
+gspread-formatting
+

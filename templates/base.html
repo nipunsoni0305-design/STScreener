@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Screener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>📊 Screener Pro</h2>
+
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/final">Results</a>
+        <a href="/diagnostic">Diagnostics</a>
+    </div>
+</div>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

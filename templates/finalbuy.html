@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>📊 Stock Screener</h2>
+
+<div class="filters">
+<form>
+    <input name="q" placeholder="Search">
+
+    <label>Min Score:</label>
+    <select name="min_score">
+        <option value="0">All</option>
+        <option value="3">3+</option>
+        <option value="5">5+</option>
+        <option value="6">Strong Buy</option>
+    </select>
+
+    <label>
+        <input type="checkbox" name="strong" value="1"> Only Strong Buy
+    </label>
+
+    <button>Apply</button>
+</form>
+</div>
+
+<table id="stockTable">
+<tr>
+{% for h in headers %}
+<th onclick="sortTable({{loop.index0}})">{{h}}</th>
+{% endfor %}
+<th>Chart</th>
+</tr>
+
+{% for row in rows %}
+{% set score = row[9]|int %}
+
+<tr class="
+{% if score >= 6 %}green
+{% elif score >=1 %}orange
+{% else %}red
+{% endif %}
+">
+
+{% for col in row %}
+<td>
+{% if col == '✔' %}
+<span class="tick">✔</span>
+{% elif col == '✖' %}
+<span class="cross">✖</span>
+{% else %}
+{{col}}
+{% endif %}
+</td>
+{% endfor %}
+
+<td>
+<button onclick="openChart('{{row[0]}}')">📈</button>
+</td>
+
+</tr>
+{% endfor %}
+</table>
+
+<!-- CHART MODAL -->
+<div id="chartModal" class="modal">
+  <div class="modal-content">
+    <span onclick="closeChart()" class="close">&times;</span>
+    <div id="tv_chart"></div>
+  </div>
+</div>
+
+<script>
+
+// -------- SORT --------
+function sortTable(n) {
+    let table = document.getElementById("stockTable");
+    let rows = Array.from(table.rows).slice(1);
+
+    let asc = table.getAttribute("data-sort") !== "asc";
+
+    rows.sort((a,b) => {
+        let x = a.cells[n].innerText;
+        let y = b.cells[n].innerText;
+        return asc ? x.localeCompare(y, undefined, {numeric:true})
+                   : y.localeCompare(x, undefined, {numeric:true});
+    });
+
+    rows.forEach(r => table.appendChild(r));
+    table.setAttribute("data-sort", asc ? "asc" : "desc");
+}
+
+// -------- CHART --------
+function openChart(symbol){
+    document.getElementById("chartModal").style.display="block";
+
+    document.getElementById("tv_chart").innerHTML = `
+    <iframe width="100%" height="400"
+    src="https://s.tradingview.com/widgetembed/?symbol=NSE:${symbol}&interval=W&theme=light"
+    frameborder="0"></iframe>`;
+}
+
+function closeChart(){
+    document.getElementById("chartModal").style.display="none";
+}
+
+</script>
+
+{% endblock %}

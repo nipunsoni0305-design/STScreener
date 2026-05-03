@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>🔍 Stock Diagnostic</h2>
+
+<form method="post">
+<input name="symbol" placeholder="Enter NSE Symbol">
+<button>Analyze</button>
+</form>
+
+{% if result %}
+
+<div class="card">
+<h3>{{result.symbol}} ({{result.signal}})</h3>
+
+<table>
+<tr><th>Condition</th><th>Status</th></tr>
+
+{% for i,c in enumerate(result.conditions) %}
+<tr>
+<td>C{{i+1}}</td>
+<td>
+{% if c %}
+<span class="tick">✔</span>
+{% else %}
+<span class="cross">✖</span>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<pre>{{result.data}}</pre>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

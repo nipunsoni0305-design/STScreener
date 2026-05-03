@@ -1,0 +1,97 @@
+body {
+    font-family: Arial;
+    background:#f5f6fa;
+    margin:0;
+}
+
+.navbar {
+    background:#2f3640;
+    color:white;
+    padding:10px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.navbar a {
+    color:white;
+    margin-left:15px;
+    text-decoration:none;
+}
+
+.container {
+    padding:20px;
+}
+
+.card {
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+table {
+    width:100%;
+    border-collapse: collapse;
+    margin-top:10px;
+}
+
+th {
+    background:#273c75;
+    color:white;
+    padding:8px;
+}
+
+td {
+    text-align:center;
+    padding:6px;
+}
+
+/* COLORS */
+.green { background:#d4f8d4; }
+.orange { background:#ffe5b4; }
+.red { background:#f8d4d4; }
+
+/* ICONS */
+.tick { color:green; font-weight:bold; }
+.cross { color:red; font-weight:bold; }
+
+/* BUTTON */
+button {
+    padding:8px 15px;
+    border:none;
+    cursor:pointer;
+}
+
+.primary {
+    background:#44bd32;
+    color:white;
+}
+
+/* FILTERS */
+.filters {
+    background:white;
+    padding:10px;
+    margin-bottom:10px;
+}
+
+/* MODAL */
+.modal {
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background:white;
+    margin:5% auto;
+    padding:20px;
+    width:80%;
+}
+
+.close {
+    float:right;
+    cursor:pointer;
+    font-size:20px;
+}

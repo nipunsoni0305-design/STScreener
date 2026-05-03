@@ -1,0 +1,28 @@
+<h2>Stock Screener</h2>
+
+<form>
+<input name="q" placeholder="Search">
+<button>Search</button>
+</form>
+
+<table border="1">
+<tr>{% for h in headers %}<th>{{h}}</th>{% endfor %}</tr>
+
+{% for r in rows %}
+{% set score = r[9]|int %}
+<tr style="
+{% if score>=6 %}background:#d4f8d4;
+{% elif score>=1 %}background:#ffe5b4;
+{% else %}background:#f8d4d4;
+{% endif %}
+">
+{% for c in r %}
+<td>
+{% if c=='✔' %}<span style="color:green">✔</span>
+{% elif c=='✖' %}<span style="color:red">✖</span>
+{% else %}{{c}}{% endif %}
+</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</table>
